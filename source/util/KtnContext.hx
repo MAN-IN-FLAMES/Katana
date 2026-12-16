@@ -6,14 +6,11 @@ import openfl.system.Capabilities;
 import util.KtnPoint.KtnPoint2D;
 
 class KtnContext {
-	public static function init(stage:Stage) {
-		_stage = stage;
-	}
+	public static var stage:Stage;
 
-	private static var _stage:Stage;
 	private static var _window(get, never):Window;
 	private static function get__window():Window
-		return _stage.window;
+		return stage.window;
 
 	public static var windowSize(get, never):KtnPoint2D;
 	static function get_windowSize():KtnPoint2D
@@ -30,10 +27,10 @@ class KtnContext {
 	}
 
 	public static function setRenderSize(width:Int, height:Int, ?updateWindow:Bool = true):Void {
-		_stage.width = width;
-		_stage.height = height;
+		stage.width = width;
+		stage.height = height;
 
-		if (!_stage.window.fullscreen && updateWindow) {
+		if (!stage.window.fullscreen && updateWindow) {
 			setWindowSize(width, height);
 			centerWindow();
 		}
