@@ -1,13 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
-<project>
+<project 
+	xmlns="http://lime.openfl.org/project/1.0.4" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xsi:schemaLocation="http://lime.openfl.org/project/1.0.4 http://lime.openfl.org/xsd/project-1.0.4.xsd"
+>
+	<!-- Application Settings -->
+	<meta title="Katana" package="com.MANINFLAMES.Katana" version="1.0.0" company="MAN IN FLAMES" />
+	<app main="Main" file="Katana" />
+
+	<window width="640" height="480" fps="60" hardware="true" vsync="false" background="0x000000" />
+
+	<window if="desktop" orientation="landscape" fullscreen="false" resizable="true" />
+	<window if="mobile" orientation="landscape" fullscreen="true" width="0" height="0" />
+
+	<section if="windows">
+		<app path="export/windows" />
+	</section>
+
+	<section if="mac">
+		<app path="export/mac" />
+	</section>
+
+	<section if="linux">
+		<app path="export/linux" />
+	</section>
+
+	<section if="html5">
+		<app path="export/html5" />
+	</section>
 	
-	<meta title="Katana" package="com.sample.katana" version="1.0.0" company="Company Name" />
-	<app main="Main" path="Export" file="Katana" />
+	<!-- Resources -->
+	<source path="source" />
+	<assets path="resources" embed="true" />
 	
-	<source path="Source" />
-	
+	<!-- Libraries -->
 	<haxelib name="openfl" />
-	
-	<assets path="Assets" rename="assets" />
-	
+	<haxelib name="linc_luajit" />
 </project>
