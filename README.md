@@ -1,2 +1,2 @@
 # Katana
-A simple to use Game Engine for making games in Lua, currently in active development.
+A simple to use Game Engine with plans to allow making games in Lua through an editor, currently in active development.
