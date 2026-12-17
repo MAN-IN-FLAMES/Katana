@@ -17,7 +17,7 @@ class KtnPoint2D {
 class KtnPoint3D extends KtnPoint2D {
 	public var z:Float;
 
-	override function new(x:Float, y:Float, z:Float) {
+	override function new(x:Float = 0, y:Float = 0, z:Float = 0) {
 		super(x, y);
 		this.z = z;
 	}

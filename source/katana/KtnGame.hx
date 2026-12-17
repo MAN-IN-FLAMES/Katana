@@ -31,7 +31,7 @@ abstract class KtnGame {
 			borderless: winAttr.borderless
 		});
 
-		_app.window.setMinSize(Std.int(winAttr.minSize.x), Std.int(winAttr.minSize.x));
+		_app.window.setMinSize(Std.int(winAttr.minSize.x), Std.int(winAttr.minSize.y));
 		
 		if (winAttr.maxSize != null)
 			_app.window.setMaxSize(Std.int(winAttr.maxSize.x), Std.int(winAttr.maxSize.y));
@@ -73,7 +73,7 @@ abstract class KtnGame {
 		if (out.minSize != null)
 			out.minSize = KtnMath.max(SMALLEST_WINDOW_SIZE, out.minSize);
 		else
-			out.minSize = KtnMath.max(SMALLEST_WINDOW_SIZE, new KtnPoint2D(out.size.x / 2, out.size.y / 2));
+			out.minSize = SMALLEST_WINDOW_SIZE.clone();
 
 		if (out.maxSize != null)
 			out.maxSize = KtnMath.max(out.size, out.maxSize);
