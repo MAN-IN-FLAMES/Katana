@@ -1,10 +1,10 @@
-package util;
+package katana.util;
 
 class KtnPoint2D {
 	public var x:Float;
 	public var y:Float;
 
-	public function new(x:Float, y:Float):Void {
+	public function new(x:Float = 0, y:Float = 0) {
 		this.x = x;
 		this.y = y;
 	}
@@ -17,7 +17,7 @@ class KtnPoint2D {
 class KtnPoint3D extends KtnPoint2D {
 	public var z:Float;
 
-	override function new(x:Float, y:Float, z:Float):Void {
+	override function new(x:Float, y:Float, z:Float) {
 		super(x, y);
 		this.z = z;
 	}

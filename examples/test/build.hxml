@@ -1,0 +1,12 @@
+-cp examples/test/source
+-cpp out/katana/examples/test/cpp
+
+-main Main
+
+-lib katana
+
+-D HAXE_OUTPUT_PART=KatanaTest
+
+--cmd cd out\katana\examples\test\cpp
+--cmd if not exist bin mkdir bin
+--cmd move /Y KatanaTest.exe bin\KatanaTest.exe

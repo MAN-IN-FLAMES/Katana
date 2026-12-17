@@ -1,4 +1,4 @@
-package objects;
+package katana.objects;
 
 class KtnBasic {
 	public function new():Void {}

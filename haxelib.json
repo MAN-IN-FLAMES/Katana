@@ -1,0 +1,16 @@
+{
+  "name": "katana",
+  "url": "https://github.com/MAN-IN-FLAMES/Katana",
+  "description": "A simple to use Game Engine for making games in Lua.",
+  "license": "MIT",
+  "version": "0.0.1",
+  "contributors": ["Survikat", "silver984"],
+  "releasenote": "",
+  "tags": ["cross", "haxe", "lua", "game"],
+  "classPath": "source/",
+  "dependencies": {
+    "lime": "",
+    "openfl": "",
+    "linc_luajit": ""
+  }
+}

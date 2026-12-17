@@ -7,11 +7,23 @@
 		"editor.formatOnSaveMode":"modifications",
 		"editor.formatOnPaste": false,
 		"editor.codeActionsOnSave": {
-            "source.sortImports": "explicit"
-        },
-        "editor.detectIndentation": false,
-        "editor.insertSpaces": false,
-        "editor.tabSize": 4
+      "source.sortImports": "explicit"
+    },
+    "editor.detectIndentation": false,
+    "editor.insertSpaces": false,
+    "editor.tabSize": 4
 	},
-	"haxe.enableExtendedIndentation": true
+	"haxe.enableExtendedIndentation": true,
+  "haxe.configurations": [
+    {
+      "label": "Katana",
+      "args": ["build.hxml"],
+      "files": ["source\\katana\\**"]
+    },
+    {
+      "label": "Katana Test Example",
+      "args": ["examples\\test\\build.hxml"],
+      "files": ["examples\\test\\source\\**"]
+    }
+  ]
 }

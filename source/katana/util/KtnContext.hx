@@ -1,9 +1,9 @@
-package util;
+package katana.util;
 
+import katana.util.KtnPoint.KtnPoint2D;
 import lime.ui.Window;
 import openfl.display.Stage;
 import openfl.system.Capabilities;
-import util.KtnPoint.KtnPoint2D;
 
 class KtnContext {
 	public static var stage:Stage;

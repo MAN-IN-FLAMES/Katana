@@ -1,7 +1,7 @@
-package objects;
+package katana.objects;
 
+import katana.util.KtnPoint.KtnPoint2D;
 import openfl.geom.Rectangle;
-import util.KtnPoint.KtnPoint2D;
 
 class KtnObject2D extends KtnBasic {
 	public var width(get, set):Float;
