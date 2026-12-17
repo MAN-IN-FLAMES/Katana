@@ -16,13 +16,20 @@ typedef KtnWindowAttributes = {
 }
 
 abstract class KtnGame {
-	private var _app:Application;
+	@:noCompletion
+	private var __app:Application;
+
+	@:noCompletion
+	private var __scene:KtnScene;
 
 	public function new() {
-		_app = new Application();
+		Sys.println('1');
+		__app = new Application();
+		Sys.println('2');
 		final winAttr:KtnWindowAttributes = __windowAttributes();
+		Sys.println('3');
 		
-		_app.createWindow({
+		__app.createWindow({
 			title: winAttr.title,
 			width: Std.int(winAttr.size.x),
 			height: Std.int(winAttr.size.y),
@@ -30,59 +37,63 @@ abstract class KtnGame {
 			resizable: winAttr.resizable,
 			borderless: winAttr.borderless
 		});
-
-		_app.window.setMinSize(Std.int(winAttr.minSize.x), Std.int(winAttr.minSize.y));
+		Sys.println('4');
 		
-		if (winAttr.maxSize != null)
-			_app.window.setMaxSize(Std.int(winAttr.maxSize.x), Std.int(winAttr.maxSize.y));
-
-		_app.onUpdate.add((dtms:Int) -> {
+		__app.window.setMinSize(Std.int(winAttr.minSize.x), Std.int(winAttr.minSize.y));
+		Sys.println('5');
+		if (winAttr.maxSize != null) __app.window.setMaxSize(Std.int(winAttr.maxSize.x), Std.int(winAttr.maxSize.y));
+		Sys.println('6');
+		
+		__app.onUpdate.add((dtms:Int) -> {
 			update(dtms / 1000);
 		});
-
-		_app.onExit.add(exit);
+		Sys.println('7');
+		
+		__app.onExit.add(exit);
+		Sys.println('8');
+		__scene = initialScene();
+		Sys.println('9');
 	}
 
 	public function run():Void {
-		_app.exec();
+		__app.exec();
 	}
 
-	private function update(dt:Float):Void {}
-	private function exit(code:Int):Void {}
+	private function update(dt:Float):Void {
+		__scene.update(dt);
+	}
+
+	private function draw():Void {
+		__scene.draw();
+	}
+
+	private function exit(code:Int):Void {
+		__scene.destroy();
+	}
 
 	abstract private function windowAttributes():KtnWindowAttributes;
+	abstract private function initialScene():KtnScene;
 
 	@:noCompletion
-	private function __windowAttributes():KtnWindowAttributes {
+	private final function __windowAttributes():KtnWindowAttributes {
 		var out:KtnWindowAttributes = windowAttributes();
 		static final SMALLEST_WINDOW_SIZE:KtnPoint2D = new KtnPoint2D(640, 480);
 		
-		if (out.title == null)
-			out.title = "Unnamed Katana Game";
+		if (out.title == null) out.title = "Unnamed Katana Game";
 
 		out.size = KtnMath.max(SMALLEST_WINDOW_SIZE, out.size);
 
-		if (out.frameRate != null)
-			out.frameRate = Math.max(1, out.frameRate);
-		else
-			out.frameRate = 60;
+		if (out.frameRate != null) out.frameRate = Math.max(1, out.frameRate);
+		else out.frameRate = 60;
 
-		if (out.fullscreen == null)
-			out.fullscreen = false;
+		if (out.fullscreen == null) out.fullscreen = false;
 		
-		if (out.minSize != null)
-			out.minSize = KtnMath.max(SMALLEST_WINDOW_SIZE, out.minSize);
-		else
-			out.minSize = SMALLEST_WINDOW_SIZE.clone();
+		if (out.minSize != null) out.minSize = KtnMath.max(SMALLEST_WINDOW_SIZE, out.minSize);
+		else out.minSize = SMALLEST_WINDOW_SIZE.clone();
 
-		if (out.maxSize != null)
-			out.maxSize = KtnMath.max(out.size, out.maxSize);
-
-		if (out.resizable == null)
-			out.resizable = false;
-
-		if (out.borderless == null)
-			out.borderless = false;
+		if (out.maxSize != null) out.maxSize = KtnMath.max(out.size, out.maxSize);
+		if (out.resizable == null) out.resizable = false;
+		if (out.borderless == null) out.borderless = false;
 	
 		return out;
 	}
