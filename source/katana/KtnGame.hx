@@ -1,8 +1,8 @@
 package katana;
 
 import katana.graphics.KtnGL;
-import katana.util.KtnMath;
-import katana.util.KtnPoint.KtnPoint2D;
+import katana.util.math.KtnMath;
+import katana.util.math.KtnPoint.KtnPoint2D;
 import lime.app.Application;
 import lime.graphics.RenderContext;
 
@@ -82,17 +82,17 @@ abstract class KtnGame {
 		
 		if (out.title == null) out.title = "Unnamed Katana Game";
 
-		out.size = KtnMath.max(SMALLEST_WINDOW_SIZE, out.size);
+		out.size = KtnMath.maxPoint2D(SMALLEST_WINDOW_SIZE, out.size);
 
 		if (out.frameRate != null) out.frameRate = Math.max(1, out.frameRate);
 		else out.frameRate = 60;
 
 		if (out.fullscreen == null) out.fullscreen = false;
 		
-		if (out.minSize != null) out.minSize = KtnMath.max(SMALLEST_WINDOW_SIZE, out.minSize);
+		if (out.minSize != null) out.minSize = KtnMath.maxPoint2D(SMALLEST_WINDOW_SIZE, out.minSize);
 		else out.minSize = SMALLEST_WINDOW_SIZE.clone();
 
-		if (out.maxSize != null) out.maxSize = KtnMath.max(out.size, out.maxSize);
+		if (out.maxSize != null) out.maxSize = KtnMath.maxPoint2D(out.size, out.maxSize);
 		if (out.resizable == null) out.resizable = false;
 		if (out.borderless == null) out.borderless = false;
 	

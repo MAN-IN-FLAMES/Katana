@@ -6,7 +6,8 @@ package katana.renderer;
 /*
 import katana.objects.KtnBasic;
 import katana.util.KtnPoint.KtnPoint2D;
-import openfl.geom.Rectangle;
+
+// import openfl.geom.Rectangle;
 
 class KtnCamera extends KtnBasic {
 	public var width(get, set):Float;

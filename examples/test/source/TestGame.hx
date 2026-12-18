@@ -1,7 +1,7 @@
 package;
 
 import katana.KtnGame;
-import katana.util.KtnPoint.KtnPoint2D;
+import katana.util.math.KtnPoint.KtnPoint2D;
 
 class TestGame extends KtnGame {
 	private function windowAttributes():KtnWindowAttributes {
