@@ -11,6 +11,7 @@ class KtnComponent {
 	private var __obj:WeakRef<KtnBasic>;
 
 	private function init():Bool {
+		__obj = new WeakRef<KtnBasic>(null);
 		return true; 
 	}
 

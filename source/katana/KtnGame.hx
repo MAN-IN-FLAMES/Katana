@@ -23,11 +23,8 @@ abstract class KtnGame {
 	private var __scene:KtnScene;
 
 	public function new() {
-		Sys.println('1');
 		__app = new Application();
-		Sys.println('2');
 		final winAttr:KtnWindowAttributes = __windowAttributes();
-		Sys.println('3');
 		
 		__app.createWindow({
 			title: winAttr.title,
@@ -37,22 +34,16 @@ abstract class KtnGame {
 			resizable: winAttr.resizable,
 			borderless: winAttr.borderless
 		});
-		Sys.println('4');
 		
 		__app.window.setMinSize(Std.int(winAttr.minSize.x), Std.int(winAttr.minSize.y));
-		Sys.println('5');
 		if (winAttr.maxSize != null) __app.window.setMaxSize(Std.int(winAttr.maxSize.x), Std.int(winAttr.maxSize.y));
-		Sys.println('6');
 		
 		__app.onUpdate.add((dtms:Int) -> {
 			update(dtms / 1000);
 		});
-		Sys.println('7');
 		
 		__app.onExit.add(exit);
-		Sys.println('8');
 		__scene = initialScene();
-		Sys.println('9');
 	}
 
 	public function run():Void {

@@ -13,7 +13,7 @@ class KtnBasic {
 
 	public function new() {
 		children = [];
-		__parent.set(null);
+		__parent = new WeakRef<KtnBasic>(null);
 	}
 
 	public function addChild(basic:KtnBasic):Bool {

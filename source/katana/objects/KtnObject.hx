@@ -7,7 +7,7 @@ import katana.util.KtnRef;
 class KtnObject extends KtnBasic {
 	private var components:Array<KtnComponent>;
 
-	override public function new() {
+	public function new() {
 		super();
 		components = [];
 	}

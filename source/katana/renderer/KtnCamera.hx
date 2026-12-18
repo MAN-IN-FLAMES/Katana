@@ -12,7 +12,7 @@ class KtnCamera extends KtnBasic {
 	private var _renderRect:Rectangle;
 	private var _elements:Array<KtnBasic>;
 
-	override public function new(width:Int, height:Int, bgColor:Int):Void {
+	public function new(width:Int, height:Int, bgColor:Int):Void {
 		_resolution = new KtnPoint2D(width, height);
 		updateRect();
 

@@ -1,15 +1,9 @@
 package;
 
 import katana.KtnGame;
-import katana.KtnScene;
 import katana.util.KtnPoint.KtnPoint2D;
 
 class TestGame extends KtnGame {
-	override private function update(dt:Float) {
-		Sys.println('Hello from TestGame | dt: ${dt}');
-		super.update(dt);
-	}
-
 	private function windowAttributes():KtnWindowAttributes {
 		return {
 			title: "Katana Test Game",
@@ -18,7 +12,7 @@ class TestGame extends KtnGame {
 		}
 	}
 
-	private function initialScene():KtnScene {
+	private function initialScene():TestScene {
 		return new TestScene();
 	}
 }
