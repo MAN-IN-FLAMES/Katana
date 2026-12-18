@@ -4,23 +4,28 @@ import lime.app.Application;
 import lime.system.Display;
 import lime.ui.Window;
 
+// Possibly adapt to `KtnApplication` and allow general manipulation of app?
 class KtnWindow {
-	public static var mainWindow(get, never):Window;
-	private static function get_mainWindow():Window
-		return Application.current.window;
+	public static var windows(get, never):Array<Window>;
+	private static function get_windows():Array<Window>
+		return Application.current.windows;
 
-	public static function setWindowSize(width:Int, height:Int, ?window:Int = 0):Void {
-		final win:Window = Application.current.windows[window];
+	public static var window(get, never):Window;
+	private static function get_window():Window
+		return windows[0];
 
-		win.width = width;
-		win.height = height;
+	public static function setWindowSize(width:Int, height:Int, ?id:Int = 0):Void {
+		final window:Window = windows[id];
+
+		window.width = width;
+		window.height = height;
 	}
 
-	public static function centerWindow(?window:Int = 0):Void {
-		final win:Window = Application.current.windows[window];
-		final curDisplay:Display = win.display;
+	public static function centerWindow(?id:Int = 0):Void {
+		final window:Window = windows[id];
+		final curDisplay:Display = window.display;
 
-		win.x = Std.int((curDisplay.bounds.width / 2) - (win.width / 2));
-		win.y = Std.int((curDisplay.bounds.height / 2) - (win.height / 2));
+		window.x = Std.int((curDisplay.bounds.width / 2) - (window.width / 2));
+		window.y = Std.int((curDisplay.bounds.height / 2) - (window.height / 2));
 	}
 }
