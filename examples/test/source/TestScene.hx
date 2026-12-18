@@ -2,6 +2,7 @@ package;
 
 import katana.KtnScene;
 import katana.objects.KtnObject;
+import katana.util.KtnContext;
 
 class TestScene extends KtnScene {
 	public function new() {
@@ -14,5 +15,8 @@ class TestScene extends KtnScene {
 		}
 
 		trace('Hello from TestScene | recursive child count: ${this.root.recursiveChildCount()}');
+
+		KtnWindow.setWindowSize(1280, 720);
+		KtnWindow.centerWindow();
 	}
 }

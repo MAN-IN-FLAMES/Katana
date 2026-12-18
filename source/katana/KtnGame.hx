@@ -3,6 +3,7 @@ package katana;
 import katana.util.KtnMath;
 import katana.util.KtnPoint.KtnPoint2D;
 import lime.app.Application;
+import lime.graphics.RenderContextAttributes;
 
 typedef KtnWindowAttributes = {
 	var title:String;
@@ -41,7 +42,7 @@ abstract class KtnGame {
 		__app.onUpdate.add((dtms:Int) -> {
 			update(dtms / 1000);
 		});
-		
+
 		__app.onExit.add(exit);
 		__scene = initialScene();
 	}
