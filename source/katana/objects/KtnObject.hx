@@ -3,7 +3,6 @@ package katana.objects;
 import katana.objects.components.KtnComponent;
 import katana.util.KtnRef;
 
-
 class KtnObject extends KtnBasic {
 	private var components:Array<KtnComponent>;
 

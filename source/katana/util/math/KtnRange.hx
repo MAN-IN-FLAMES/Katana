@@ -4,7 +4,7 @@ final class KtnRange {
 	public var min:Float;
 	public var max:Float;
 
-	public function new (min:Float, max:Float) {
+	public function new(min:Float, max:Float) {
 		this.min = min;
 		this.max = max;
 	}
