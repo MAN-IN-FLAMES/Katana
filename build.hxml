@@ -1,6 +1,4 @@
 -cp source
-
 -lib lime
--lib linc_luajit
-
 -cpp out/katana
+--debug

@@ -1,16 +1,19 @@
 package katana.renderer;
 
+// todo: refactor
+// - silver
+
+/*
 import katana.objects.KtnBasic;
 import katana.util.KtnPoint.KtnPoint2D;
-
-// import openfl.geom.Rectangle;
+import openfl.geom.Rectangle;
 
 class KtnCamera extends KtnBasic {
 	public var width(get, set):Float;
 	public var height(get, set):Float;
 
 	private var _resolution:KtnPoint2D;
-	// private var _renderRect:Rectangle;
+	private var _renderRect:Rectangle;
 	private var _elements:Array<KtnBasic>;
 
 	public function new(width:Int, height:Int, bgColor:Int):Void {
@@ -25,7 +28,7 @@ class KtnCamera extends KtnBasic {
 	}
 
 	private function updateRect():Void {
-		// _renderRect = new Rectangle(0, 0, _resolution.x, _resolution.y);
+		_renderRect = new Rectangle(0, 0, _resolution.x, _resolution.y);
 	}
 
 	function set_width(value:Float):Float {
@@ -46,3 +49,4 @@ class KtnCamera extends KtnBasic {
 		return Std.int(_resolution.y);
 	}
 }
+*/

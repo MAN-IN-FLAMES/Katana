@@ -1,9 +1,10 @@
 package katana;
 
+import katana.graphics.KtnGL;
 import katana.util.KtnMath;
 import katana.util.KtnPoint.KtnPoint2D;
 import lime.app.Application;
-import lime.graphics.RenderContextAttributes;
+import lime.graphics.RenderContext;
 
 typedef KtnWindowAttributes = {
 	var title:String;
@@ -35,6 +36,8 @@ abstract class KtnGame {
 			resizable: winAttr.resizable,
 			borderless: winAttr.borderless
 		});
+
+		KtnGL.__init();
 		
 		__app.window.setMinSize(Std.int(winAttr.minSize.x), Std.int(winAttr.minSize.y));
 		if (winAttr.maxSize != null) __app.window.setMaxSize(Std.int(winAttr.maxSize.x), Std.int(winAttr.maxSize.y));
@@ -43,6 +46,10 @@ abstract class KtnGame {
 			update(dtms / 1000);
 		});
 
+		__app.window.onRender.add((_:RenderContext) -> {
+			draw();
+		});
+		
 		__app.onExit.add(exit);
 		__scene = initialScene();
 	}
@@ -56,11 +63,13 @@ abstract class KtnGame {
 	}
 
 	private function draw():Void {
+		KtnGL.__draw();
 		__scene.draw();
 	}
 
 	private function exit(code:Int):Void {
 		__scene.destroy();
+		KtnGL.__shutdown();
 	}
 
 	abstract private function windowAttributes():KtnWindowAttributes;

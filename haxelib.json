@@ -9,8 +9,6 @@
   "tags": ["cross", "haxe", "lua", "game"],
   "classPath": "source/",
   "dependencies": {
-    "lime": "",
-    "openfl": "",
-    "linc_luajit": ""
+    "lime": ""
   }
 }
