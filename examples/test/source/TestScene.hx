@@ -2,7 +2,7 @@ package;
 
 import katana.KtnScene;
 import katana.objects.KtnObject;
-import katana.util.KtnContext;
+import katana.util.KtnWindow;
 
 class TestScene extends KtnScene {
 	public function new() {
