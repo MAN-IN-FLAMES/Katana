@@ -4,7 +4,6 @@ import lime.app.Application;
 import lime.system.Display;
 import lime.ui.Window;
 
-// Possibly adapt to `KtnApplication` and allow general manipulation of app?
 class KtnWindow {
 	public static var windows(get, never):Array<Window>;
 	private static function get_windows():Array<Window>
