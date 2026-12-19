@@ -11,17 +11,29 @@ class KtnObject extends KtnBasic {
 		components = [];
 	}
 
-	public function addComponent(component:KtnComponent):Bool {
-		if (component == null) return false;
+	@:generic
+	public function addComponent<T:KtnComponent>(componentClass:Class<T>, ?args:KtnComponentArgs):T {
+		final cached:T = getComponent(componentClass);
+		if (cached != null) return cached;
 
-		// component is already owned by an object
-		if (component.__obj.get() != null) return false;
-		if (!component.init()) return false;
+		final out:T = Type.createInstance(componentClass, [this]);
+		
+		if (out.init(args)) {
+			components.push(out);
+			return out;
+		}
+		
+		return null;
+	}
 
-		component.__obj.set(this);
-		components.push(component);
+	@:generic
+	public function getComponent<T:KtnComponent>(componentClass:Class<T>) {
+		for (component in components) {
+			final cached:T = Std.downcast(component, componentClass);
+			if (cached != null) return cached;
+		}
 
-		return true;
+		return null;
 	}
 
 	override private function update(dt:Float):Void {

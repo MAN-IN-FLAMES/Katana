@@ -3,18 +3,21 @@ package katana.objects.components;
 import cpp.vm.WeakRef;
 import katana.util.KtnRef;
 
+typedef KtnComponentArgs = {}
+
 @:allow(katana.objects.KtnObject)
 class KtnComponent {
-	public var obj(get, never):KtnBasic;
+	public var obj(get, never):KtnObject;
 
 	@:noCompletion
-	private var __obj:WeakRef<KtnBasic>;
+	private var __obj:WeakRef<KtnObject>;
 
-	private function init():Bool {
-		__obj = new WeakRef<KtnBasic>(null);
-		return true; 
+	@:noCompletion
+	private final function new(obj:KtnObject) {
+		__obj = new WeakRef<KtnObject>(obj);
 	}
 
+	private function init(?args:KtnComponentArgs):Bool { return true; }
 	private function update(dt:Float):Void {}
 	private function draw():Void {}
 
@@ -24,7 +27,7 @@ class KtnComponent {
 	}
 
 	@:noCompletion
-	private final function get_obj():KtnBasic {
+	private final function get_obj():KtnObject {
 		return __obj.get();
 	}
 }
