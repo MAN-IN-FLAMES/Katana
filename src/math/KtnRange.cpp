@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: MIT NON-AI License
 
 #include <algorithm>
+#include <katana/KtnMath.hpp>
+
+using namespace Katana;
 
 class KtnRange {
 	public:
