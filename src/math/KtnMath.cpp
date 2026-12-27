@@ -1,7 +1,7 @@
 // Copyright (c) 2026 MAN IN FLAMES (https://github.com/MAN-IN-FLAMES)
 // SPDX-License-Identifier: MIT NON-AI License
 
-#include <Katana/KtnMath.hpp>
+#include <katana/KtnMath.hpp>
 
 using namespace Katana;
 
