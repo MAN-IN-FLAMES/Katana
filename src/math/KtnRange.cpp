@@ -6,7 +6,7 @@
 #include <algorithm>
 #include <cmath>
 
-USING_NS_KTN;
+NS_KTN_BEGIN
 
 KtnRange::KtnRange(double min, double max) {
     this->nMin = min;
@@ -21,3 +21,5 @@ double KtnRange::wrap(double value) {
     double const range = nMax - nMin + 1;
     return fmod((fmod(value - nMin, range) + range), range + nMin);
 }
+
+NS_KTN_END

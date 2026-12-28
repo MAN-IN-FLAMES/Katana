@@ -1,0 +1,21 @@
+// Copyright (c) 2026 MAN IN FLAMES (https://github.com/MAN-IN-FLAMES)
+// SPDX-License-Identifier: MIT NON-AI License
+
+#ifndef __KTN_RESULT_HPP__
+#define __KTN_RESULT_HPP__
+
+#include <katana/KtnMacros.hpp>
+
+#include <cstdint>
+
+NS_KTN_BEGIN
+
+enum class KtnResult : uint32_t {
+    KTN_OK,
+    KTN_SDL_FAILED_INIT,
+    KTN_NO_APP_INSTANCE
+};
+
+NS_KTN_END
+
+#endif // __KTN_RESULT_HPP__

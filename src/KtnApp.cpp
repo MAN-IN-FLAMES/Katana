@@ -4,36 +4,66 @@
 #include <katana/KtnApp.hpp>
 
 #include <SDL3/SDL.h>
-
 #include <glad/glad.h>
 
-USING_NS_KTN;
+NS_KTN_BEGIN
 
 struct KtnApp::Impl {
-    bool init() {
-        SDL_Init(SDL_INIT_VIDEO);
+    KtnResult init(KtnApp* pInstance) {
+        using enum KtnResult;
 
+        if (s_pInstance)
+            // theres already an application instance
+            return KTN_OK;
+
+        if (!SDL_Init(SDL_INIT_VIDEO))
+            return KTN_SDL_FAILED_INIT;
+
+        // these calls can fail apparently but i dont think theyre worth catching
         SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
         SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3);
         SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
 
-        return true;
+        s_pInstance = pInstance;
+        return KTN_OK;
     }
 
-    void shutdown() {
+    KtnResult shutdown() {
+        using enum KtnResult;
+
+        if (!s_pInstance)
+            return KTN_NO_APP_INSTANCE;
+
         SDL_Quit();
+        s_pInstance = nullptr;
+
+        return KTN_OK;
     }
+
+    static KtnApp* s_pInstance;
 };
 
 KtnApp::KtnApp()
-    : m_pImpl(std::make_unique<Impl>()) {}
+    : m_pImpl(new Impl) {}
 
 KtnApp::~KtnApp() {
     shutdown();
+    delete m_pImpl;
 }
 
-bool KtnApp::init() {
-    return m_pImpl->init();
+KtnApp* KtnApp::getInstance() {
+    // todo: assertions incase this is nullptr
+    return Impl::s_pInstance;
 }
 
-void KtnApp::shutdown() {}
+KtnResult KtnApp::init() {
+    return m_pImpl->init(this);
+}
+
+// todo: KtnApp::run
+
+KtnResult KtnApp::shutdown() {
+    return m_pImpl->shutdown();
+}
+
+NS_KTN_END

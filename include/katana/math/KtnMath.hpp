@@ -1,7 +1,8 @@
 // Copyright (c) 2026 MAN IN FLAMES (https://github.com/MAN-IN-FLAMES)
 // SPDX-License-Identifier: MIT NON-AI License
 
-#pragma once
+#ifndef __KTN_MATH_HPP__
+#define __KTN_MATH_HPP__
 
 #include <katana/KtnMacros.hpp>
 #include <katana/math/KtnRange.hpp>
@@ -18,3 +19,5 @@ struct KTN_EXPORT KtnMath {
 };
 
 NS_KTN_END
+
+#endif // __KTN_MATH_HPP__

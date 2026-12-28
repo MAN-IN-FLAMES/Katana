@@ -1,29 +1,34 @@
 // Copyright (c) 2026 MAN IN FLAMES (https://github.com/MAN-IN-FLAMES)
 // SPDX-License-Identifier: MIT NON-AI License
 
-#pragma once
+#ifndef __KTN_APP_HPP__
+#define __KTN_APP_HPP__
 
 #include <katana/KtnMacros.hpp>
-
-// todo: maybe consider using our own smart pointers -silver
-#include <memory>
+#include <katana/KtnResult.hpp>
 
 NS_KTN_BEGIN
 
 class KTN_EXPORT KtnApp {
   public:
     KtnApp();
+    KTN_DISABLE_COPY_MOVE(KtnApp);
+
     virtual ~KtnApp();
 
-    virtual bool init();
-    void         run();
+    static KtnApp* getInstance();
+
+    virtual KtnResult init();
+    void              run();
 
   protected:
-    virtual void shutdown();
+    virtual KtnResult shutdown();
 
   private:
     struct Impl;
-    std::unique_ptr<Impl> m_pImpl;
+    Impl* m_pImpl;
 };
 
 NS_KTN_END
+
+#endif // __KTN_APP_HPP__
