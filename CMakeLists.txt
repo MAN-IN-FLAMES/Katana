@@ -20,7 +20,7 @@ include(GenerateExportHeader)
 generate_export_header(
   KatanaLib
   BASE_NAME        KTN
-  EXPORT_FILE_NAME ${CMAKE_CURRENT_BINARY_DIR}/generated/Katana/KtnExport.hpp
+  EXPORT_FILE_NAME ${CMAKE_CURRENT_BINARY_DIR}/generated/katana/KtnExport.hpp
 )
 
 include(GNUInstallDirs)
