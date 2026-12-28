@@ -11,7 +11,7 @@ NS_KTN_BEGIN
 // todo: maybe make this a generic class that accepts any arithmetic type other than double -silver
 class KTN_EXPORT KtnRange {
   public:
-    KtnRange();
+    KtnRange() {}
     KtnRange(double dMin, double dMax);
 
     double clamp(double dVal);
