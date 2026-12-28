@@ -21,5 +21,6 @@ KtnResult TestApplication::init() {
 KtnResult TestApplication::shutdown() {
     // nothing for now :(
 
+    // super shutdown
     return KtnApplication::shutdown();
 }
