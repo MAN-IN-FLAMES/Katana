@@ -7,7 +7,7 @@
 
 #include <glad/glad.h>
 
-using namespace Katana;
+USING_NS_KTN;
 
 struct KtnApp::Impl {
     bool init() {

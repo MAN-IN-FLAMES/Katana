@@ -1,17 +1,14 @@
 // Copyright (c) 2026 MAN IN FLAMES (https://github.com/MAN-IN-FLAMES)
 // SPDX-License-Identifier: MIT NON-AI License
 
-#include <katana/KtnMath.hpp>
+#include <katana/math/KtnMath.hpp>
 
-using namespace Katana;
+USING_NS_KTN;
 
-struct KtnMath {
-	public:
-		static double lerp(double a, double b, double ratio) {
-			return a + (b - a) * ratio;
-		}
+double KtnMath::lerp(double a, double b, double ratio) {
+    return a + (b - a) * ratio;
+}
 
-		static double remapToRange(float value, KtnRange oldRange, KtnRange newRange) {
-			return newRange.min + (value - oldRange.min) * (newRange.max - newRange.min) / (oldRange.max - newRange.min);
-		}
-};
+double KtnMath::remapToRange(float value, KtnRange oldRange, KtnRange newRange) {
+    return newRange.nMin + (value - oldRange.nMin) * (newRange.nMax - newRange.nMin) / (oldRange.nMax - newRange.nMin);
+}
