@@ -21,7 +21,7 @@ class KTN_EXPORT KtnApplication {
     static KtnApplication* getInstance();
 
     virtual KtnResult init();
-    void              run();
+    KtnResult         run();
 
   protected:
     virtual KtnResult shutdown();

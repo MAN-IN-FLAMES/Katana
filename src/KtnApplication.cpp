@@ -49,7 +49,12 @@ KtnResult KtnApplication::init() {
     return KTN_OK;
 }
 
-void KtnApplication::run() {
+KtnResult KtnApplication::run() {
+    using enum KtnResult;
+
+    if (!s_pInstance)
+        return KTN_NO_APP_INSTANCE;
+
     uint64_t uLastTicksNs      = SDL_GetTicksNS();
     uint64_t uNextFrameTicksNS = uLastTicksNs;
 
@@ -85,6 +90,8 @@ void KtnApplication::run() {
         else
             uNextFrameTicksNS = uNowTicksNS;
     }
+
+    return KTN_OK;
 }
 
 KtnResult KtnApplication::shutdown() {
@@ -93,14 +100,14 @@ KtnResult KtnApplication::shutdown() {
     if (!s_pInstance)
         return KTN_NO_APP_INSTANCE;
 
-    m_renderer.shutdown();
+    KtnResult const kRendererResult = m_renderer.shutdown();
     m_window.shutdown();
 
     SDL_Quit();
 
     s_pInstance = nullptr;
 
-    return KTN_OK;
+    return kRendererResult == KTN_OK ? KTN_OK : KTN_PARTIAL_OK;
 }
 
 NS_KTN_END

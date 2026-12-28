@@ -12,6 +12,7 @@ NS_KTN_BEGIN
 
 enum class KtnResult : uint32_t {
     KTN_OK,
+    KTN_PARTIAL_OK,
     KTN_SDL_FAILED_INIT,
     KTN_NO_APP_INSTANCE,
     KTN_FAIL_CREATE_WINDOW,
