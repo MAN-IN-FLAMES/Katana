@@ -5,12 +5,12 @@
 
 NS_KTN_BEGIN
 
-double KtnMath::lerp(double a, double b, double ratio) {
-    return a + (b - a) * ratio;
+double KtnMath::lerp(double dA, double dB, double dRatio) {
+    return dA + (dB - dA) * dRatio;
 }
 
-double KtnMath::remapToRange(float value, KtnRange oldRange, KtnRange newRange) {
-    return newRange.nMin + (value - oldRange.nMin) * (newRange.nMax - newRange.nMin) / (oldRange.nMax - newRange.nMin);
+double KtnMath::remapToRange(float fVal, KtnRange oldRange, KtnRange newRange) {
+    return newRange.dMin + (fVal - oldRange.dMin) * (newRange.dMax - newRange.dMin) / (oldRange.dMax - newRange.dMin);
 }
 
 NS_KTN_END

@@ -14,8 +14,8 @@ struct KTN_EXPORT KtnMath {
     // disable creating an instance of this class since all functions within are static
     KtnMath() = delete;
 
-    static double lerp(double a, double b, double ratio);
-    static double remapToRange(float value, KtnRange oldRange, KtnRange newRange);
+    static double lerp(double dA, double dB, double dRatio);
+    static double remapToRange(float fVal, KtnRange oldRange, KtnRange newRange);
 };
 
 NS_KTN_END

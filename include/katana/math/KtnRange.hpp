@@ -12,13 +12,13 @@ NS_KTN_BEGIN
 class KTN_EXPORT KtnRange {
   public:
     KtnRange();
-    KtnRange(double min, double max);
+    KtnRange(double dMin, double dMax);
 
-    double clamp(double value);
-    double wrap(double value);
+    double clamp(double dVal);
+    double wrap(double dVal);
 
-    double nMin{};
-    double nMax{};
+    double dMin{};
+    double dMax{};
 };
 
 NS_KTN_END

@@ -8,18 +8,17 @@
 
 NS_KTN_BEGIN
 
-KtnRange::KtnRange(double min, double max) {
-    this->nMin = min;
-    this->nMax = max;
+KtnRange::KtnRange(double dMin, double dMax)
+    : dMin(dMin)
+    , dMax(dMax) {}
+
+double KtnRange::clamp(double dVal) {
+    return (std::min(dMax, std::max(dMin, dVal)));
 }
 
-double KtnRange::clamp(double value) {
-    return (std::min(nMax, std::max(nMin, value)));
-}
-
-double KtnRange::wrap(double value) {
-    double const range = nMax - nMin + 1;
-    return fmod((fmod(value - nMin, range) + range), range + nMin);
+double KtnRange::wrap(double dVal) {
+    double const kdRange = dMax - dMin + 1;
+    return fmod((fmod(dVal - dMin, kdRange) + kdRange), kdRange + dMin);
 }
 
 NS_KTN_END
