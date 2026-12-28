@@ -3,51 +3,50 @@
 
 #include <katana/KtnWindow.hpp>
 
+#include <SDL3/SDL.h>
+
 NS_KTN_BEGIN
 
-struct KtnWindow::Impl {
-    KtnResult init(KtnWindow* pInstance) {
-        using enum KtnResult;
-
-        if (s_pInstance)
-            // theres already a window instance
-            return KTN_OK;
-
-        s_pInstance = pInstance;
-        return KTN_OK;
-    }
-
-    KtnResult shutdown() {
-        using enum KtnResult;
-
-        if (!s_pInstance)
-            return KTN_NO_WINDOW_INSTANCE;
-
-        s_pInstance = nullptr;
-
-        return KTN_OK;
-    }
-
-    static KtnWindow* s_pInstance;
-};
-
-KtnWindow::KtnWindow()
-    : m_pImpl(new Impl) {}
-
-KtnWindow::~KtnWindow() {
-    delete m_pImpl;
-}
+static inline KtnWindow* s_pInstance;
 
 KtnWindow* KtnWindow::getInstance() {
-    return Impl::s_pInstance;
+    return s_pInstance;
 }
 
 KtnResult KtnWindow::init() {
-    return m_pImpl->init(this);
+    using enum KtnResult;
+
+    // its expected that this function only gets called once during `KtnApp` initializaion
+    // so no check for `s_pInstance`
+
+    // todo: make customizable
+    m_pSDLHandle = SDL_CreateWindow("Katana", 1280, 720, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
+
+    if (!m_pSDLHandle)
+        return KTN_FAIL_CREATE_WINDOW;
+
+    s_pInstance = this;
+
+    return KTN_OK;
 }
 
-KtnResult KtnWindow::shutdown() {
-    return m_pImpl->shutdown();
+void KtnWindow::shutdown() {
+    s_pInstance = nullptr;
+
+    SDL_DestroyWindow(m_pSDLHandle);
+    m_pSDLHandle = nullptr;
+}
+
+void KtnWindow::pollEvents() {
+    SDL_Event event{};
+
+    while (SDL_PollEvent(&event)) {
+        switch (event.type) {
+        case SDL_EVENT_QUIT:             m_bRunning = false; break;
+        case SDL_EVENT_WINDOW_MINIMIZED: m_bMinimized = true; break;
+        case SDL_EVENT_WINDOW_RESTORED:  m_bMinimized = false; break;
+        }
+    }
 }
 
 NS_KTN_END

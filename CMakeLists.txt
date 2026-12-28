@@ -8,6 +8,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 project(KatanaProj VERSION 1.0 LANGUAGES C CXX)
 
+option(KTN_BUILD_TEST "Build Katana Test application" OFF)
+
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/Katana/bin)
 
 # todo: maybe the ability to build katana as static
@@ -32,7 +34,7 @@ target_include_directories(
   $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
 )
 
-file(GLOB KTN_SRC CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp)
+file(GLOB_RECURSE KTN_SRC CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp)
 target_sources(KatanaLib PRIVATE ${KTN_SRC})
 
 install(
@@ -49,11 +51,11 @@ install(
 )
 
 install(
-  FILES       ${CMAKE_CURRENT_BINARY_DIR}/generated/Katana/export.h
+  FILES       ${CMAKE_CURRENT_BINARY_DIR}/generated/katana/KtnExport.hpp
   DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
 )
 
-set(KTN_INSTALL_DIR ${CMAKE_INSTALL_LIBDIR}/cmake/Katana)
+set(KTN_INSTALL_DIR ${CMAKE_INSTALL_LIBDIR}/cmake/katana)
 
 include(CMakePackageConfigHelpers)
 
@@ -82,9 +84,9 @@ install(
   DESTINATION ${KTN_INSTALL_DIR}
 )
 
-include(${CMAKE_SOURCE_DIR}/cmake/CPM.cmake)
+include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/CPM.cmake)
 
-# todo: maybe the ability to build sdl3 as static
+# todo: maybe the option to build sdl3 as static
 set(SDL_SHARED ON CACHE BOOL "" FORCE)
 set(SDL_STATIC OFF CACHE BOOL "" FORCE)
 set(SDL_TEST_LIBRARY OFF CACHE BOOL "" FORCE)
@@ -97,7 +99,7 @@ CPMAddPackage(
 )
 
 add_library(glad STATIC)
-set(GLAD_DIR ${CMAKE_SOURCE_DIR}/vendor/glad)
+set(GLAD_DIR ${CMAKE_CURRENT_SOURCE_DIR}/vendor/glad)
 target_sources(glad PRIVATE ${GLAD_DIR}/src/glad.c)
 target_include_directories(glad PUBLIC ${GLAD_DIR}/include)
 
@@ -107,3 +109,7 @@ target_link_libraries(
   $<BUILD_LOCAL_INTERFACE:SDL3::Headers>
   glad
 )
+
+if(KTN_BUILD_TEST)
+  add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/examples/test)
+endif()

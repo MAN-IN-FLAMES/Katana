@@ -7,23 +7,31 @@
 #include <katana/KtnMacros.hpp>
 #include <katana/KtnResult.hpp>
 
+// forward declare
+struct SDL_Window;
+
 NS_KTN_BEGIN
 
 class KTN_EXPORT KtnWindow final {
   public:
-    KtnWindow();
+    KtnWindow() {}
     KTN_DISABLE_COPY_MOVE(KtnWindow);
-
-    ~KtnWindow();
 
     static KtnWindow* getInstance();
 
   private:
     KtnResult init();
-    KtnResult shutdown();
+    void      shutdown();
 
-    struct Impl;
-    Impl* m_pImpl;
+    void pollEvents();
+
+    SDL_Window* m_pSDLHandle = nullptr;
+
+    bool m_bRunning   = false;
+    bool m_bMinimized = false;
+
+    friend class KtnApplication;
+    friend class KtnRenderer;
 };
 
 NS_KTN_END

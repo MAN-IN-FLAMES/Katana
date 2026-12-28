@@ -15,7 +15,7 @@ struct KTN_EXPORT KtnMath {
     KtnMath() = delete;
 
     static double lerp(double dA, double dB, double dRatio);
-    static double remapToRange(float fVal, KtnRange oldRange, KtnRange newRange);
+    static double remapToRange(float fVal, KtnRange aOldRange, KtnRange aNewRange);
 };
 
 NS_KTN_END
