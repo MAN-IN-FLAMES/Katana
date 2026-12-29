@@ -20,6 +20,7 @@ KtnResult KtnWindow::init() {
     // so no check for `s_pInstance`
 
     // todo: make customizable
+    // Also allow for the user to create and manipulate multiple windows -Surv
     m_pSDLHandle = SDL_CreateWindow("Katana", 1280, 720, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
 
     if (!m_pSDLHandle)
