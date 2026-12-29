@@ -29,10 +29,13 @@ KtnResult KtnApplication::init() {
     if (!SDL_Init(SDL_INIT_VIDEO))
         return KTN_SDL_FAILED_INIT;
 
-    // these calls can fail apparently but i dont think theyre worth catching
-    SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
-    SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3);
-    SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
+    // TODO: Handle other renderers such as GLES, and possibly even Vulkan? Vulkan is not a priority however.
+    bool glAttributeSet = SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3) &&
+                          SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3) &&
+                          SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
+    
+    if (!glAttributeSet)
+        return KTN_GL_FAILED_ATTRIBUTE;
 
     KtnResult const kWindowResult = m_window.init();
 
