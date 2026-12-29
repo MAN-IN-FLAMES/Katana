@@ -7,7 +7,7 @@ else()
   add_executable(KatanaTest)
 endif()
 
-target_link_libraries(KatanaTest PRIVATE KatanaLib)
+target_link_libraries(KatanaTest PRIVATE Katana)
 
 file(GLOB KTN_TEST_SRC CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp)
 target_sources(KatanaTest PRIVATE ${KTN_TEST_SRC})
