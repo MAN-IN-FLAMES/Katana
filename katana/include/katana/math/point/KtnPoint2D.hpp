@@ -8,16 +8,12 @@
 
 NS_KTN_BEGIN
 
-struct KtnPoint3D;
-
 struct KTN_EXPORT KtnPoint2D {
   public:
     KtnPoint2D(double x, double y);
 
     double x{};
     double y{};
-
-    KtnPoint3D make3D();
 };
 
 NS_KTN_END
